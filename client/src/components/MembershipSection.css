@@ -1,0 +1,73 @@
+.membership {
+  padding: 80px 8%;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+.membership h2 {
+  font-size: 42px;
+  color: #ff4d4d;
+  margin-bottom: 50px;
+}
+
+.membership-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.membership-card {
+  background: #1d1d1d;
+  padding: 40px 30px;
+  border-radius: 18px;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,.4);
+}
+
+.membership-card:hover {
+  transform: translateY(-10px);
+  border: 2px solid #ff4d4d;
+}
+
+.membership-card h3 {
+  color: #ff4d4d;
+  margin-bottom: 20px;
+}
+
+.membership-card h1 {
+  font-size: 46px;
+  margin-bottom: 20px;
+}
+
+.membership-card span {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.membership-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+}
+
+.membership-card li {
+  margin: 12px 0;
+}
+
+.membership-card button {
+  width: 100%;
+  padding: 14px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .3s;
+  font-size: 16px;
+}
+
+.membership-card button:hover {
+  background: white;
+  color: black;
+}

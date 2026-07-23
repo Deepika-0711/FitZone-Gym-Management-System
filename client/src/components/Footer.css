@@ -1,0 +1,35 @@
+.footer {
+  background: #0a0a0a;
+  color: white;
+  padding: 40px 8%;
+  text-align: center;
+}
+
+.footer h2 {
+  color: #ff4d4d;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  color: #ccc;
+}
+
+.footer-links {
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff4d4d;
+}
+
+.footer hr {
+  margin: 25px 0;
+  border: 1px solid #333;
+}

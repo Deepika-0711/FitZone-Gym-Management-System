@@ -1,0 +1,42 @@
+.trainers{
+    padding:80px;
+    text-align:center;
+    background:#f8f8f8;
+}
+
+.trainers h2{
+    font-size:42px;
+    margin-bottom:50px;
+}
+
+.trainer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.trainer-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.trainer-card:hover{
+    transform:translateY(-10px);
+}
+
+.trainer-card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.trainer-card h3{
+    margin-top:20px;
+    color:#ff3c3c;
+}
+
+.trainer-card span{
+    color:gray;
+}
