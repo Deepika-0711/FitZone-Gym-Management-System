@@ -1,9 +1,30 @@
+import { useEffect, useState } from "react";
 import Sidebar from "../../components/admin/Sidebar";
 import Topbar from "../../components/admin/Topbar";
 import DashboardCard from "../../components/admin/DashboardCard";
 import "./Dashboard.css";
+import { getDashboardStats } from "../../services/dashboardApi";
 
 function Dashboard() {
+    const [stats, setStats] = useState({
+  totalMembers: 0,
+  totalBookings: 0,
+  totalPrograms: 0,
+  totalMemberships: 0,
+});
+
+useEffect(() => {
+  const fetchStats = async () => {
+    try {
+      const data = await getDashboardStats();
+      setStats(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  fetchStats();
+}, []);
   return (
     <>
       <Sidebar />
@@ -13,28 +34,28 @@ function Dashboard() {
         <div className="cards">
 
           <DashboardCard
-            title="Total Members"
-            value="250"
-            icon="👥"
-          />
+             title="Total Members"
+             value={stats.totalMembers}
+             icon="👥"
+         />
 
-          <DashboardCard
-            title="Bookings"
-            value="84"
-            icon="📅"
-          />
+            <DashboardCard
+              title="Bookings"
+             value={stats.totalBookings}
+             icon="📅"
+         />
 
-          <DashboardCard
-            title="Programs"
-            value="12"
-            icon="🏋️"
-          />
+            <DashboardCard
+             title="Programs"
+             value={stats.totalPrograms}
+             icon="🏋️"
+         />
 
-          <DashboardCard
-            title="Revenue"
-            value="₹1.25L"
-            icon="💰"
-          />
+            <DashboardCard
+             title="Memberships"
+             value={stats.totalMemberships}
+             icon="💳"
+         />
 
         </div>
 
