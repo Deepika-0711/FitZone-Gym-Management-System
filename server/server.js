@@ -14,6 +14,7 @@ import membershipRoutes from "./routes/membershipRoutes.js";
 import trainerRoutes from "./routes/trainerRoutes.js";
 import programRoutes from "./routes/programRoutes.js";
 import galleryRoutes from "./routes/galleryRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 // Load Environment Variables
 dotenv.config();
@@ -43,6 +44,7 @@ app.use("/api/memberships", membershipRoutes);
 app.use("/api/trainers", trainerRoutes);
 app.use("/api/programs", programRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // 404 Route
 app.use((req, res) => {
