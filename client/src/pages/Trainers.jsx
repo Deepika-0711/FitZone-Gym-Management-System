@@ -1,5 +1,6 @@
+import TrainerSection from "../components/TrainersSection";
 function Trainers() {
-  return <h1>Trainers Page</h1>;
+  return  <TrainerSection />;
 }
 
 export default Trainers;

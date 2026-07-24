@@ -1,5 +1,6 @@
+import MembershipSection from "../components/MembershipSection";
 function Membership() {
-  return <h1>Membership Page</h1>;
+  return <MembershipSection />;
 }
 
 export default Membership;

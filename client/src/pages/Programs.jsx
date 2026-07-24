@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import ProgramsSection from "../components/ProgramsSection";
 
 function Programs() {
   const [programs, setPrograms] = useState([]);
@@ -18,6 +19,7 @@ function Programs() {
   };
 
   return (
+  
     <div style={{ padding: "40px" }}>
       <h1>Workout Programs</h1>
 
@@ -69,6 +71,7 @@ function Programs() {
         ))}
       </div>
     </div>
+    
   );
 }
 

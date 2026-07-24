@@ -1,25 +1,90 @@
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaBars, FaTimes, FaDumbbell } from "react-icons/fa";
+import { motion } from "framer-motion";
 import "./Navbar.css";
 
 function Navbar() {
-  return (
-    <nav className="navbar">
-      <div className="logo">
-        <Link to="/">FITZONE</Link>
-      </div>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-      <ul className="nav-links">
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/about">About</Link></li>
-        <li><Link to="/program">Programs</Link></li>
-        <li><Link to="/membership">Membership</Link></li>
-        <li><Link to="/trainers">Trainers</Link></li>
-        <li><Link to="/gallery">Gallery</Link></li>
-        <li><Link to="/booking">Booking</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
-        <li><Link to="/login" className="login-btn">Login</Link></li>
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <motion.nav
+      className={`navbar ${scrolled ? "scrolled" : ""}`}
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <Link to="/" className="logo">
+        <FaDumbbell />
+        <span>FITZONE</span>
+      </Link>
+
+      <ul className={menuOpen ? "nav-links active" : "nav-links"}>
+        <li>
+          <NavLink to="/" onClick={() => setMenuOpen(false)}>
+            Home
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/membership" onClick={() => setMenuOpen(false)}>
+            Membership
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/trainers" onClick={() => setMenuOpen(false)}>
+            Trainers
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/gallery" onClick={() => setMenuOpen(false)}>
+            Gallery
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/booking" onClick={() => setMenuOpen(false)}>
+            Free Trial
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
+            Contact
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink
+            to="/login"
+            className="login-btn"
+            onClick={() => setMenuOpen(false)}
+          >
+            Login
+          </NavLink>
+        </li>
       </ul>
-    </nav>
+
+      <div
+        className="menu-icon"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? <FaTimes /> : <FaBars />}
+      </div>
+    </motion.nav>
   );
 }
 

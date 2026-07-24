@@ -1,5 +1,6 @@
+import GallerySection from "../components/GallerySection";
 function Gallery() {
-  return <h1>Gallery Page</h1>;
+  return <GallerySection />;
 }
 
 export default Gallery;

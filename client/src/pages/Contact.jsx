@@ -1,5 +1,6 @@
+import ContactSection from "../components/ContactSection";
 function Contact() {
-  return <h1>Contact Page</h1>;
+  return <ContactSection />;
 }
 
 export default Contact;
