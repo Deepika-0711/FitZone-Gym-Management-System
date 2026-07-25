@@ -1,13 +1,26 @@
 import "./DashboardCard.css";
 
-function DashboardCard({ title, value, icon }) {
+function DashboardCard({ title, value, icon, color }) {
   return (
     <div className="dashboard-card">
-      <div className="card-icon">{icon}</div>
+      <div className="card-header">
+        <div
+          className="card-icon"
+          style={{ background: color }}
+        >
+          {icon}
+        </div>
 
-      <div>
-        <h3>{title}</h3>
-        <h1>{value}</h1>
+        <span className="card-menu">⋮</span>
+      </div>
+
+      <div className="card-content">
+        <h2>{value}</h2>
+        <p>{title}</p>
+      </div>
+
+      <div className="progress">
+        <div className="progress-fill"></div>
       </div>
     </div>
   );

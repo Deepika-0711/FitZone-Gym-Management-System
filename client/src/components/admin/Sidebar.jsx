@@ -1,21 +1,56 @@
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
-import { Link } from "react-router-dom";
 
 function Sidebar() {
   return (
-    <div className="sidebar">
-      <h2>FitZone</h2>
+    <aside className="sidebar">
 
-      <nav>
-        <Link to="/admin">🏠 Dashboard</Link>
-        <Link to="/admin/members">👥 Members</Link>
-        <Link to="/admin/bookings">📅 Bookings</Link>
-        <Link to="/admin/programs">🏋️ Programs</Link>
-        <Link to="/admin/trainers">💪 Trainers</Link>
-        <Link to="/admin/gallery">🖼 Gallery</Link>
-        <Link to="/admin/contacts">📩 Contacts</Link>
+      <div className="sidebar-logo">
+        <h2>FITZONE</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <nav className="sidebar-menu">
+
+        <NavLink to="/admin" end>
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </NavLink>
+
+        <NavLink to="/admin/members">
+          <span>👥</span>
+          <span>Members</span>
+        </NavLink>
+
+        <NavLink to="/admin/bookings">
+          <span>📅</span>
+          <span>Bookings</span>
+        </NavLink>
+
+        <NavLink to="/admin/programs">
+          <span>🏋️</span>
+          <span>Programs</span>
+        </NavLink>
+
+        <NavLink to="/admin/trainers">
+          <span>💪</span>
+          <span>Trainers</span>
+        </NavLink>
+
+        <NavLink to="/admin/contact">
+          <span>📩</span>
+          <span>Contact</span>
+        </NavLink>
+
       </nav>
-    </div>
+
+      <div className="sidebar-footer">
+        <button className="logout-btn">
+          🚪 <span>Logout</span>
+        </button>
+      </div>
+
+    </aside>
   );
 }
 

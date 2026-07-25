@@ -1,5 +1,6 @@
 import { useState } from "react";
 import API from "../services/api";
+import "./Booking.css";
 
 function Booking() {
   const [formData, setFormData] = useState({
@@ -38,99 +39,123 @@ function Booking() {
       });
 
     } catch (err) {
-  console.log(err);
-  console.log(err.response);
-
-  alert(err.response?.data?.message || "Booking Failed");
-}
+      alert(err.response?.data?.message || "Booking Failed");
+    }
   };
 
   return (
-    <div style={{ maxWidth: "500px", margin: "40px auto" }}>
-      <h2>Book Your Free Trial</h2>
+    <section className="booking-page">
 
-      <form onSubmit={handleSubmit}>
+      <div className="booking-container">
 
-        <input
-          type="text"
-          name="fullName"
-          placeholder="Full Name"
-          value={formData.fullName}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+        <div className="booking-left">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <span className="booking-tag">
+            FREE TRIAL
+          </span>
 
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone Number"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <h1>Book Your First Workout Today</h1>
 
-        <input
-          type="date"
-          name="preferredDate"
-          value={formData.preferredDate}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <p>
+            Join hundreds of members transforming their lives with expert
+            trainers, premium equipment and personalized fitness plans.
+          </p>
 
-        <input
-          type="time"
-          name="preferredTime"
-          value={formData.preferredTime}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <div className="booking-features">
+            <p>✅ Certified Trainers</p>
+            <p>✅ Personalized Workout Plan</p>
+            <p>✅ Flexible Timings</p>
+            <p>✅ Diet Consultation</p>
+            <p>⭐ 500+ Happy Members</p>
+          </div>
 
-        <select
-          name="fitnessGoal"
-          value={formData.fitnessGoal}
-          onChange={handleChange}
-          required
-        >
-          <option value="">Select Fitness Goal</option>
-          <option value="Weight Loss">Weight Loss</option>
-          <option value="Muscle Gain">Muscle Gain</option>
-          <option value="Cardio">Cardio</option>
-          <option value="Yoga">Yoga</option>
-          <option value="CrossFit">CrossFit</option>
-          <option value="General Fitness">General Fitness</option>
-        </select>
+        </div>
 
-        <br /><br />
+        <div className="booking-right">
+          
+          <h2>Book Your Free Trial</h2>
+            <p className="form-text">
+               Start your fitness journey by scheduling your first session.
+             </p>
+          <form onSubmit={handleSubmit}>
 
-        <textarea
-          name="message"
-          placeholder="Additional Message"
-          value={formData.message}
-          onChange={handleChange}
-        />
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Full Name"
+              value={formData.fullName}
+              onChange={handleChange}
+              required
+            />
 
-        <br /><br />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
 
-        <button type="submit">
-          Book Free Trial
-        </button>
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone Number"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
 
-      </form>
-    </div>
+            <input
+              type="date"
+              name="preferredDate"
+              value={formData.preferredDate}
+              onChange={handleChange}
+              required
+            />
+
+            <input
+              type="time"
+              name="preferredTime"
+              value={formData.preferredTime}
+              onChange={handleChange}
+              required
+            />
+
+            <select
+              name="fitnessGoal"
+              value={formData.fitnessGoal}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select Fitness Goal</option>
+              <option>Weight Loss</option>
+              <option>Muscle Gain</option>
+              <option>Cardio</option>
+              <option>Yoga</option>
+              <option>CrossFit</option>
+              <option>General Fitness</option>
+            </select>
+
+            <textarea
+              rows="4"
+              name="message"
+              placeholder="Additional Message"
+              value={formData.message}
+              onChange={handleChange}
+            />
+
+            <button type="submit">
+              Book Free Trial
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
   );
 }
 

@@ -1,12 +1,14 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
+// =======================
 // Register User
+// =======================
 export const registerUser = async (req, res) => {
   try {
     const { fullName, email, phone, password } = req.body;
 
-    // Check existing user
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -15,7 +17,6 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    // Encrypt password
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = new User({
@@ -38,14 +39,13 @@ export const registerUser = async (req, res) => {
   }
 };
 
-import jwt from "jsonwebtoken";
-
+// =======================
 // Login User
+// =======================
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Find User
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -54,7 +54,6 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    // Compare Password
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
@@ -63,7 +62,6 @@ export const loginUser = async (req, res) => {
       });
     }
 
-    // Generate JWT Token
     const token = jwt.sign(
       {
         id: user._id,
@@ -91,5 +89,121 @@ export const loginUser = async (req, res) => {
     res.status(500).json({
       message: error.message,
     });
+  }
+};
+
+// =======================
+// GET ALL MEMBERS
+// =======================
+export const getUsers = async (req, res) => {
+  try {
+
+    const users = await User.find({ role: "member" }).select("-password");
+
+    res.status(200).json(users);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message,
+    });
+
+  }
+};
+
+// =======================
+// ADD MEMBER
+// =======================
+export const addUser = async (req, res) => {
+  try {
+
+    const { fullName, email, phone, password } = req.body;
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(400).json({
+        message: "User already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = new User({
+      fullName,
+      email,
+      phone,
+      password: hashedPassword,
+      role: "member",
+    });
+
+    await user.save();
+
+    res.status(201).json({
+      message: "Member Added Successfully",
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message,
+    });
+
+  }
+};
+
+// =======================
+// UPDATE MEMBER
+// =======================
+export const updateUser = async (req, res) => {
+  try {
+
+    const { id } = req.params;
+
+    const { fullName, email, phone } = req.body;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      id,
+      {
+        fullName,
+        email,
+        phone,
+      },
+      {
+        new: true,
+      }
+    ).select("-password");
+
+    res.status(200).json(updatedUser);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message,
+    });
+
+  }
+};
+
+// =======================
+// DELETE MEMBER
+// =======================
+export const deleteUser = async (req, res) => {
+  try {
+
+    const { id } = req.params;
+
+    await User.findByIdAndDelete(id);
+
+    res.status(200).json({
+      message: "Member Deleted Successfully",
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message,
+    });
+
   }
 };

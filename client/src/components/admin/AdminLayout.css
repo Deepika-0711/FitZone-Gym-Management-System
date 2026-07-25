@@ -1,0 +1,28 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+}
+
+.page-content {
+  padding: 110px 35px 35px;
+  min-height: 100vh;
+}
+
+@media (max-width:900px){
+
+.main-content{
+    margin-left:80px;
+    width:calc(100% - 80px);
+}
+
+.page-content{
+    padding:100px 20px 20px;
+}
+
+}
