@@ -27,3 +27,21 @@ node_modules
 .env
 dist
 build
+
+# Dependencies
+node_modules
+client/node_modules
+server/node_modules
+
+# Environment files
+.env
+client/.env
+server/.env
+
+# Build folders
+dist
+build
+client/dist
+
+# Logs
+npm-debug.log*
