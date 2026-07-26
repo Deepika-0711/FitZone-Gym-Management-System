@@ -50,10 +50,6 @@ function Sidebar() {
         </button>
       </div>
 
-       <Link to="/admin/contact-messages">
-          Contact Messages
-       </Link>
-
     </aside>
   );
 }
