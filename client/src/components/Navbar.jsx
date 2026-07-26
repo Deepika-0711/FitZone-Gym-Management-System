@@ -5,6 +5,13 @@ import { motion } from "framer-motion";
 import "./Navbar.css";
 
 function Navbar() {
+  const user = JSON.parse(localStorage.getItem("user"));
+  const logout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  setMenuOpen(false);
+  window.location.href = "/";
+};
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -27,7 +34,9 @@ function Navbar() {
     >
       <Link to="/" className="logo">
         <FaDumbbell />
-        <span>FITZONE</span>
+        <span>🏋
+             FITZONE
+        </span>
       </Link>
 
       <ul className={menuOpen ? "nav-links active" : "nav-links"}>
@@ -62,20 +71,40 @@ function Navbar() {
         </li>
 
         <li>
+           <NavLink to="/calorie-calculator" onClick={() => setMenuOpen(false)}>
+             Calories
+           </NavLink>
+          </li> 
+          
+        <li>
           <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
             Contact
           </NavLink>
         </li>
 
-        <li>
-          <NavLink
-            to="/login"
-            className="login-btn"
-            onClick={() => setMenuOpen(false)}
-          >
-            Login
-          </NavLink>
-        </li>
+        {user ? (
+  <>
+
+    <li>
+      <button
+        className="logout-btn"
+        onClick={logout}
+      >
+        Logout
+      </button>
+    </li>
+  </>
+) : (
+  <li>
+    <NavLink
+      to="/login"
+      className="login-btn"
+      onClick={() => setMenuOpen(false)}
+    >
+      Login
+    </NavLink>
+  </li>
+)}
       </ul>
 
       <div

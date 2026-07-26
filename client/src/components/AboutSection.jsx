@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./AboutSection.css";
+import { FaDumbbell, FaUsers,FaHeartbeat, FaMedal,} from "react-icons/fa";
 
 function AboutSection() {
   return (
@@ -23,17 +24,43 @@ function AboutSection() {
             personalized workout plans, and a motivating environment to help
             you achieve your fitness goals.
           </p>
+          <p className="about-highlight">
 
+             Trusted by 500+ fitness enthusiasts across the city.
+          </p>
+          
           <div className="about-features">
-            <div>✅ Certified Trainers</div>
-            <div>✅ Modern Equipment</div>
-            <div>✅ Personalized Plans</div>
-            <div>✅ Flexible Membership</div>
-          </div>
+
+  <div>
+    <FaUsers />
+    <span>Certified Trainers</span>
+  </div>
+
+  <div>
+    <FaDumbbell />
+    <span>Modern Equipment</span>
+  </div>
+
+  <div>
+    <FaHeartbeat />
+    <span>Personalized Plans</span>
+  </div>
+
+  <div>
+    <FaMedal />
+    <span>Flexible Membership</span>
+  </div>
+
+</div>
 
           <Link to="/membership" className="about-btn">
             Join Today
           </Link>
+
+          <Link to="/booking" className="trial-btn">
+              Free Trial
+           </Link>
+        
         </div>
 
       </div>

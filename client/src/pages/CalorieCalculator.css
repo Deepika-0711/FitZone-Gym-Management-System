@@ -1,0 +1,97 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+.calorie-container{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f0f0f,#1d1d1d);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+}
+
+.calorie-card{
+  width:100%;
+  max-width:500px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  border-radius:25px;
+  padding:40px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.calorie-card h1{
+  color:#fff;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.calorie-card form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.calorie-card input,
+.calorie-card select{
+  width:100%;
+  height:52px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  padding:0 15px;
+  font-size:16px;
+}
+
+.calorie-card button{
+  height:55px;
+  border:none;
+  border-radius:12px;
+  background:#ff3b3b;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.calorie-card button:hover{
+  background:#e62e2e;
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(255,59,59,.35);
+}
+
+.result-box{
+  margin-top:30px;
+  background:#fff;
+  border-radius:15px;
+  padding:25px;
+}
+
+.result-box h2{
+  text-align:center;
+  margin-bottom:15px;
+  color:#ff3b3b;
+}
+
+.result-box p{
+  font-size:17px;
+  margin:12px 0;
+}
+
+@media(max-width:600px){
+
+.calorie-card{
+  padding:25px;
+}
+
+.calorie-card h1{
+  font-size:22px;
+  text-align:center;
+}
+
+}

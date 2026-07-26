@@ -1,0 +1,202 @@
+.trainers {
+  padding: 90px 8%;
+  background: #111827;
+  color: #fff;
+}
+
+/* ================= HEADER ================= */
+
+.trainers-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: #E63946;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.trainers-header h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.trainers-header p {
+  max-width: 700px;
+  margin: auto;
+  color: #B8C1CC;
+  line-height: 1.8;
+}
+
+/* ================= TRAINERS GRID ================= */
+
+.trainer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 35px;
+}
+
+/* ================= CARD ================= */
+
+.trainer-card {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: .4s;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.trainer-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 45px rgba(230,57,70,.25);
+}
+
+/* ================= IMAGE ================= */
+
+.trainer-image {
+  padding: 35px 20px 15px;
+}
+
+.trainer-image img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #E63946;
+  transition: .4s;
+}
+
+.trainer-card:hover .trainer-image img {
+  transform: scale(1.06);
+}
+
+/* ================= CONTENT ================= */
+
+.trainer-content {
+  padding: 25px;
+}
+
+.trainer-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.trainer-role {
+  display: inline-block;
+  color: #E63946;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* ================= RATING ================= */
+
+.trainer-rating {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  color: #FFD700;
+  margin-bottom: 15px;
+}
+
+/* ================= EXPERIENCE ================= */
+
+.trainer-content p {
+  color: #B8C1CC;
+  margin-bottom: 25px;
+}
+
+/* ================= SOCIAL ================= */
+
+.trainer-social {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.trainer-social a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: .35s;
+  text-decoration: none;
+}
+
+.trainer-social a:hover {
+  background: #E63946;
+  transform: translateY(-4px);
+}
+
+/* ================= CTA ================= */
+
+.trainer-cta {
+  margin-top: 90px;
+  text-align: center;
+}
+
+.trainer-cta h2 {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.trainer-cta p {
+  max-width: 650px;
+  margin: auto;
+  color: #B8C1CC;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.trainer-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: 35px;
+  text-decoration: none;
+  background: linear-gradient(135deg,#E63946,#ff6b6b);
+  color: white;
+  font-weight: 600;
+  transition: .35s;
+}
+
+.trainer-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(230,57,70,.45);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+  .trainers{
+    padding:70px 6%;
+  }
+
+  .trainers-header h1{
+    font-size:36px;
+  }
+
+  .trainer-container{
+    grid-template-columns:1fr;
+  }
+
+  .trainer-image img{
+    width:160px;
+    height:160px;
+  }
+
+  .trainer-cta h2{
+    font-size:32px;
+  }
+
+}

@@ -42,6 +42,7 @@
   color: #B8C1CC;
   line-height: 1.8;
   margin-bottom: 30px;
+  max-width:550px;
 }
 
 .about-features {
@@ -51,12 +52,16 @@
   margin-bottom: 35px;
 }
 
-.about-features div {
-  background: #151A28;
+.about-features div{
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(12px);
   padding: 15px;
   border-radius: 12px;
   transition: 0.3s;
   border: 1px solid rgba(255,255,255,0.05);
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
 .about-features div:hover {
@@ -92,8 +97,9 @@
   text-align: center;
 }
 
-.about-content h2 {
-  font-size: 34px;
+.about-content h2{
+  font-size:48px;
+  font-weight:800;
 }
 
 .about-features {
@@ -103,6 +109,25 @@
 .about-btn {
   width: 100%;
   text-align: center;
+  box-shadow:0 10px 30px rgba(255,77,77,.3);
 }
 
+}
+
+.about-image img{
+    transition:.5s;
+}
+
+.about-image img:hover{
+    transform:scale(1.05);
+    box-shadow:0 25px 45px rgba(0,0,0,.5);
+}
+
+.about-features svg{
+  color:#E63946;
+  font-size:22px;
+}
+
+.about{
+  border-bottom:1px solid rgba(255,255,255,.05);
 }

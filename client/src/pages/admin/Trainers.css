@@ -1,0 +1,145 @@
+.trainers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.trainers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.trainers-header h1 {
+  color: #111827;
+  font-size: 30px;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.add-btn:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.search-box svg {
+  color: #999;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+}
+
+.trainers-table {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.trainers-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trainers-table th {
+  background: #ff4d4d;
+  color: white;
+  padding: 16px;
+  text-align: left;
+}
+
+.trainers-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.trainers-table tbody tr {
+  transition: .3s;
+}
+
+.trainers-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.edit-btn,
+.delete-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  margin-right: 10px;
+  transition: .3s;
+}
+
+.edit-btn {
+  background: #22c55e;
+}
+
+.edit-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.no-data {
+  text-align: center;
+  color: #888;
+  padding: 35px;
+}
+
+@media (max-width:768px){
+
+  .trainers-header{
+      flex-direction:column;
+      align-items:stretch;
+      gap:15px;
+  }
+
+  .add-btn{
+      justify-content:center;
+  }
+
+  .trainers-table{
+      overflow-x:auto;
+  }
+
+  .trainers-table table{
+      min-width:700px;
+  }
+
+}

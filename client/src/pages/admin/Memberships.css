@@ -1,0 +1,163 @@
+.memberships-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.memberships-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.memberships-header h1 {
+  color: #111827;
+  font-size: 30px;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.add-btn:hover {
+  background: #e53935;
+  transform: translateY(-2px);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.search-box svg {
+  color: #999;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+}
+
+.memberships-table {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.memberships-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.memberships-table th {
+  background: #ff4d4d;
+  color: white;
+  padding: 16px;
+  text-align: left;
+}
+
+.memberships-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.memberships-table tbody tr {
+  transition: .3s;
+}
+
+.memberships-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.payment-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-badge.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.payment-badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.edit-btn,
+.delete-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  margin-right: 10px;
+  transition: .3s;
+}
+
+.edit-btn {
+  background: #22c55e;
+}
+
+.edit-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.no-data {
+  text-align: center;
+  color: #888;
+  padding: 35px;
+}
+
+@media (max-width:768px){
+
+  .memberships-header{
+      flex-direction:column;
+      align-items:stretch;
+      gap:15px;
+  }
+
+  .add-btn{
+      justify-content:center;
+  }
+
+  .memberships-table{
+      overflow-x:auto;
+  }
+
+  .memberships-table table{
+      min-width:750px;
+  }
+
+}

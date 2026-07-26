@@ -1,7 +1,22 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+  FaEnvelope,
+  FaLock,
+  FaEye,
+  FaEyeSlash,
+  FaDumbbell,
+} from "react-icons/fa";
+import { toast } from "react-toastify";
+
 import API from "../services/api";
+import "./Login.css";
 
 function Login() {
+  const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -20,54 +35,135 @@ function Login() {
     try {
       const res = await API.post("/users/login", formData);
 
-      alert(res.data.message);
-
-      // Save Token
       localStorage.setItem("token", res.data.token);
 
-      // Save User
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      localStorage.setItem(
+        "user",
+        JSON.stringify(res.data.user)
+      );
 
-      console.log(res.data);
+      toast.success("Welcome Back!");
+
+      if (res.data.user.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
 
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+
+      toast.error(
+        err.response?.data?.message || "Login Failed"
+      );
+
     }
   };
 
   return (
-    <div style={{ padding: "40px", maxWidth: "400px", margin: "auto" }}>
-      <h2>Login</h2>
+  <div className="login-page">
 
-      <form onSubmit={handleSubmit}>
+    <div className="login-left">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          required
-        />
+      <div className="overlay">
 
-        <br /><br />
+        <div className="brand">
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-          required
-        />
+          <FaDumbbell className="brand-icon" />
 
-        <br /><br />
+          <h1>FITZONE</h1>
 
-        <button type="submit">
-          Login
-        </button>
+          <p>
+            Train Hard.
+            <br />
+            Stay Strong.
+          </p>
 
-      </form>
+        </div>
+
+      </div>
+
     </div>
-  );
+
+    <div className="login-right">
+
+      <div className="login-card">
+
+        <h2>Welcome Back 👋</h2>
+
+        <p>
+          Login to continue your fitness journey.
+        </p>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="input-box">
+
+            <FaEnvelope />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+
+          </div>
+
+          <div className="input-box">
+
+            <FaLock />
+
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+
+            <span
+              className="eye"
+              onClick={() =>
+                setShowPassword(!showPassword)
+              }
+            >
+              {showPassword ? (
+                <FaEyeSlash />
+              ) : (
+                <FaEye />
+              )}
+            </span>
+
+          </div>
+
+          <button
+            className="login-btn"
+            type="submit"
+          >
+            LOGIN
+          </button>
+
+        </form>
+
+        <p className="register-text">
+
+          Don't have an account?
+
+          <Link to="/register">
+            Register
+          </Link>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+);
 }
 
 export default Login;

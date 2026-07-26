@@ -1,0 +1,167 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+.register-page{
+  display:flex;
+  min-height:100vh;
+}
+
+.register-left{
+  flex:1;
+  background:
+  linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
+  url("../assets/login-bg.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.overlay{
+  color:#fff;
+  text-align:center;
+}
+
+.brand-icon{
+  font-size:70px;
+  color:#ff3b3b;
+  margin-bottom:20px;
+}
+
+.brand h1{
+  font-size:55px;
+  letter-spacing:3px;
+}
+
+.brand p{
+  margin-top:20px;
+  font-size:22px;
+  color:#ddd;
+  line-height:1.6;
+}
+
+.register-right{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f0f0f;
+}
+
+.register-card{
+  width:450px;
+  padding:45px;
+  border-radius:25px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.register-card h2{
+  color:#fff;
+  font-size:34px;
+}
+
+.register-card > p{
+  color:#bbb;
+  margin:10px 0 30px;
+}
+
+.input-box{
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-box svg{
+  position:absolute;
+  left:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ff3b3b;
+}
+
+.input-box input{
+  width:100%;
+  height:55px;
+  padding:0 50px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  background:#fff;
+  font-size:15px;
+}
+
+.eye{
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#666;
+}
+
+.register-btn{
+  width:100%;
+  height:55px;
+  border:none;
+  border-radius:12px;
+  background:#ff3b3b;
+  color:#fff;
+  font-size:17px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.register-btn:hover{
+  background:#e02d2d;
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(255,59,59,.35);
+}
+
+.login-text{
+  margin-top:25px;
+  text-align:center;
+  color:#ddd;
+}
+
+.login-text a{
+  color:#ff3b3b;
+  text-decoration:none;
+  font-weight:700;
+  margin-left:6px;
+}
+
+.login-text a:hover{
+  text-decoration:underline;
+}
+
+@media(max-width:900px){
+
+.register-page{
+  flex-direction:column;
+}
+
+.register-left{
+  height:300px;
+}
+
+.register-card{
+  width:90%;
+  margin:40px 0;
+}
+
+.brand h1{
+  font-size:40px;
+}
+
+.brand p{
+  font-size:18px;
+}
+
+}

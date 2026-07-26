@@ -1,6 +1,8 @@
 import Program from "../models/Program.js";
 
-// Create Program
+// ======================
+// CREATE PROGRAM
+// ======================
 export const createProgram = async (req, res) => {
   try {
     const program = await Program.create(req.body);
@@ -18,38 +20,46 @@ export const createProgram = async (req, res) => {
   }
 };
 
-// Get All Programs
+// ======================
+// GET ALL PROGRAMS
+// ======================
 export const getPrograms = async (req, res) => {
   try {
-    console.log("===== GET PROGRAMS CALLED =====");
+    const programs = await Program.find().sort({
+      createdAt: -1,
+    });
 
-    const programs = await Program.find();
-
-    console.log("Programs:", programs);
-
-    return res.json({
+    res.status(200).json({
       success: true,
-      count: programs.length,
       programs,
     });
   } catch (error) {
-    console.error("ERROR:", error);
-
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
-// Update Program
+// ======================
+// UPDATE PROGRAM
+// ======================
 export const updateProgram = async (req, res) => {
   try {
     const program = await Program.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
+      {
+        new: true,
+      }
     );
+
+    if (!program) {
+      return res.status(404).json({
+        success: false,
+        message: "Program not found",
+      });
+    }
 
     res.status(200).json({
       success: true,
@@ -64,10 +74,19 @@ export const updateProgram = async (req, res) => {
   }
 };
 
-// Delete Program
+// ======================
+// DELETE PROGRAM
+// ======================
 export const deleteProgram = async (req, res) => {
   try {
-    await Program.findByIdAndDelete(req.params.id);
+    const program = await Program.findByIdAndDelete(req.params.id);
+
+    if (!program) {
+      return res.status(404).json({
+        success: false,
+        message: "Program not found",
+      });
+    }
 
     res.status(200).json({
       success: true,

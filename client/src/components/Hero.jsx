@@ -6,6 +6,10 @@ function Hero() {
     <section className="hero">
       <div className="overlay">
         <div className="hero-content">
+          <p className="hero-tag">
+  💪 #1 Premium Fitness Center
+         </p>
+
           <h1>
             Transform Your Body,
             <br />
@@ -25,9 +29,12 @@ function Hero() {
             <Link to="/booking" className="trial-btn">
               Book Free Trial
             </Link>
+
           </div>
         </div>
       </div>
+      <div className="scroll-down">
+     </div>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import Trainer from "../models/Trainer.js";
 
-// Create Trainer
+// ======================
+// CREATE TRAINER
+// ======================
 export const createTrainer = async (req, res) => {
   try {
     const trainer = await Trainer.create(req.body);
@@ -18,10 +20,14 @@ export const createTrainer = async (req, res) => {
   }
 };
 
-// Get All Trainers
+// ======================
+// GET ALL TRAINERS
+// ======================
 export const getTrainers = async (req, res) => {
   try {
-    const trainers = await Trainer.find().sort({ createdAt: -1 });
+    const trainers = await Trainer.find().sort({
+      createdAt: -1,
+    });
 
     res.status(200).json({
       success: true,
@@ -35,14 +41,25 @@ export const getTrainers = async (req, res) => {
   }
 };
 
-// Update Trainer
+// ======================
+// UPDATE TRAINER
+// ======================
 export const updateTrainer = async (req, res) => {
   try {
     const trainer = await Trainer.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
+      {
+        new: true,
+      }
     );
+
+    if (!trainer) {
+      return res.status(404).json({
+        success: false,
+        message: "Trainer not found",
+      });
+    }
 
     res.status(200).json({
       success: true,
@@ -57,10 +74,19 @@ export const updateTrainer = async (req, res) => {
   }
 };
 
-// Delete Trainer
+// ======================
+// DELETE TRAINER
+// ======================
 export const deleteTrainer = async (req, res) => {
   try {
-    await Trainer.findByIdAndDelete(req.params.id);
+    const trainer = await Trainer.findByIdAndDelete(req.params.id);
+
+    if (!trainer) {
+      return res.status(404).json({
+        success: false,
+        message: "Trainer not found",
+      });
+    }
 
     res.status(200).json({
       success: true,

@@ -1,7 +1,24 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+  FaUser,
+  FaEnvelope,
+  FaPhone,
+  FaLock,
+  FaEye,
+  FaEyeSlash,
+  FaDumbbell,
+} from "react-icons/fa";
+import { toast } from "react-toastify";
+
 import API from "../services/api";
+import "./Register.css";
 
 function Register() {
+  const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -22,68 +39,136 @@ function Register() {
     try {
       const res = await API.post("/users/register", formData);
 
-      alert(res.data.message);
+      toast.success(res.data.message);
 
-      setFormData({
-        fullName: "",
-        email: "",
-        phone: "",
-        password: "",
-      });
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+
     } catch (err) {
-      alert(err.response?.data?.message || "Registration Failed");
+      toast.error(
+        err.response?.data?.message || "Registration Failed"
+      );
     }
   };
 
-  return (
-    <div style={{ padding: "40px", maxWidth: "400px", margin: "auto" }}>
-      <h2>Register</h2>
+ return (
+  <div className="register-page">
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="fullName"
-          placeholder="Full Name"
-          value={formData.fullName}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+    <div className="register-left">
+      <div className="overlay">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+        <div className="brand">
+          <FaDumbbell className="brand-icon" />
 
-        <input
-          type="text"
-          name="phone"
-          placeholder="Phone"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <h1>FITZONE</h1>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+          <p>
+            Start Your Fitness Journey
+            <br />
+            Today.
+          </p>
 
-        <button type="submit">Register</button>
-      </form>
+        </div>
+
+      </div>
     </div>
-  );
+
+    <div className="register-right">
+
+      <div className="register-card">
+
+        <h2>Create Account 💪</h2>
+
+        <p>Join FitZone and achieve your fitness goals.</p>
+
+        <form onSubmit={handleSubmit}>
+
+          <div className="input-box">
+            <FaUser />
+
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Full Name"
+              value={formData.fullName}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="input-box">
+            <FaEnvelope />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="input-box">
+            <FaPhone />
+
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone Number"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="input-box">
+            <FaLock />
+
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+
+            <span
+              className="eye"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
+
+          </div>
+
+          <button
+            className="register-btn"
+            type="submit"
+          >
+            CREATE ACCOUNT
+          </button>
+
+        </form>
+
+        <p className="login-text">
+
+          Already have an account?
+
+          <Link to="/login">
+            Login
+          </Link>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+);
 }
 
 export default Register;

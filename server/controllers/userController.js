@@ -42,11 +42,15 @@ export const registerUser = async (req, res) => {
 // =======================
 // Login User
 // =======================
-export const loginUser = async (req, res) => {
+  export const loginUser = async (req, res) => {
   try {
+    console.log("BODY:", req.body);
+
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
+
+    console.log("USER:", user);
 
     if (!user) {
       return res.status(400).json({
@@ -56,12 +60,14 @@ export const loginUser = async (req, res) => {
 
     const isMatch = await bcrypt.compare(password, user.password);
 
+    console.log("PASSWORD MATCH:", isMatch);
+
     if (!isMatch) {
       return res.status(400).json({
         message: "Invalid Email or Password",
       });
     }
-
+// keep the rest of your code the same...
     const token = jwt.sign(
       {
         id: user._id,
@@ -90,6 +96,7 @@ export const loginUser = async (req, res) => {
       message: error.message,
     });
   }
+    
 };
 
 // =======================

@@ -1,0 +1,254 @@
+.membership {
+  padding: 90px 8%;
+  background: #0B0F19;
+  color: #fff;
+}
+
+/* ================= HEADER ================= */
+
+.membership-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: #E63946;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.membership-header h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.membership-header p {
+  max-width: 700px;
+  margin: auto;
+  color: #B8C1CC;
+  line-height: 1.8;
+}
+
+/* ================= PLANS ================= */
+
+.membership-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px,1fr));
+  gap: 35px;
+}
+
+.membership-card {
+  position: relative;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 22px;
+  padding: 40px 30px;
+  transition: .4s;
+  overflow: hidden;
+}
+
+.membership-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 45px rgba(230,57,70,.25);
+}
+
+.membership-card.popular {
+  border: 2px solid #E63946;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 20px;
+  right: -40px;
+  background: #E63946;
+  color: white;
+  padding: 10px 45px;
+  transform: rotate(45deg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.membership-card h2 {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.price {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.price span {
+  font-size: 48px;
+  font-weight: 700;
+  color: #E63946;
+}
+
+.price small {
+  color: #ccc;
+  font-size: 18px;
+}
+
+/* ================= FEATURES ================= */
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.features div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.features svg {
+  color: #E63946;
+  font-size: 18px;
+}
+
+.features span {
+  color: #ddd;
+}
+
+/* ================= BUTTON ================= */
+
+.membership-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#E63946,#ff6b6b);
+  color: white;
+  font-weight: 600;
+  transition: .35s;
+}
+
+.membership-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(230,57,70,.4);
+}
+
+/* ================= BENEFITS ================= */
+
+.membership-benefits {
+  margin-top: 100px;
+}
+
+.membership-benefits h2 {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 50px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 30px;
+}
+
+.benefits-grid div {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+  transition: .35s;
+}
+
+.benefits-grid div:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(230,57,70,.2);
+}
+
+.benefits-grid svg {
+  font-size: 45px;
+  color: #E63946;
+  margin-bottom: 20px;
+}
+
+.benefits-grid h3 {
+  margin-bottom: 15px;
+}
+
+.benefits-grid p {
+  color: #B8C1CC;
+  line-height: 1.7;
+}
+
+/* ================= CTA ================= */
+
+.membership-cta {
+  margin-top: 100px;
+  text-align: center;
+}
+
+.membership-cta h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.membership-cta p {
+  max-width: 650px;
+  margin: auto;
+  color: #B8C1CC;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.cta-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 16px 42px;
+  border-radius: 35px;
+  background: linear-gradient(135deg,#E63946,#ff6b6b);
+  color: white;
+  font-weight: 600;
+  transition: .35s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(230,57,70,.45);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+.membership{
+padding:70px 6%;
+}
+
+.membership-header h1{
+font-size:36px;
+}
+
+.membership-benefits h2,
+.membership-cta h2{
+font-size:32px;
+}
+
+.membership-container,
+.benefits-grid{
+grid-template-columns:1fr;
+}
+
+.price span{
+font-size:40px;
+}
+
+.popular-badge{
+font-size:11px;
+right:-45px;
+}
+
+}
