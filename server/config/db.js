@@ -1,45 +1,52 @@
 import mongoose from "mongoose";
 import dns from "dns";
+import { autoSeedData } from "./autoSeed.js";
 
 // Configure public DNS to resolve MongoDB Atlas SRV records
 try {
   dns.setServers(["8.8.8.8", "1.1.1.1", "8.8.4.4"]);
 } catch (e) {}
 
+let isConnecting = false;
+
 const connectDB = async () => {
-  const isProduction = process.env.NODE_ENV === "production";
+  if (isConnecting || mongoose.connection.readyState === 1) return;
+  isConnecting = true;
+
   const primaryURI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/fitzone";
   const localFallbackURI = "mongodb://127.0.0.1:27017/fitzone";
 
   try {
     const conn = await mongoose.connect(primaryURI, {
-      serverSelectionTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 8000,
     });
     console.log(`✅ MongoDB Connected Successfully: ${conn.connection.host}`);
+    isConnecting = false;
+
+    // Automatically seed data on first connection
+    await autoSeedData();
   } catch (error) {
+    isConnecting = false;
     console.error(`❌ Primary Database Connection Failed: ${error.message}`);
 
-    if (!isProduction && primaryURI !== localFallbackURI) {
+    // Try local fallback if not on local already
+    if (primaryURI !== localFallbackURI) {
       console.warn("⚠️ Attempting fallback to local MongoDB (127.0.0.1:27017)...");
       try {
         const fallbackConn = await mongoose.connect(localFallbackURI, {
-          serverSelectionTimeoutMS: 4000,
+          serverSelectionTimeoutMS: 3000,
         });
         console.log(`✅ Connected to Local MongoDB: ${fallbackConn.connection.host}`);
+        await autoSeedData();
         return;
       } catch (fallbackErr) {
-        console.error("❌ Local fallback also failed:", fallbackErr.message);
+        console.warn("ℹ️ Local fallback unavailable (normal on cloud hosting).");
       }
     }
 
-    console.error("\n💡 SOLUTION FOR RENDER / CLOUD DEPLOYMENT:");
-    console.error("1. Go to https://cloud.mongodb.com -> Network Access");
-    console.error("2. Click '+ Add IP Address' -> Click 'ALLOW ACCESS FROM ANYWHERE' (0.0.0.0/0)");
-    console.error("3. Click 'Confirm' and wait 30 seconds for it to become Active.\n");
-
-    if (isProduction) {
-      process.exit(1);
-    }
+    // Schedule retry in 10 seconds without crashing the server process
+    console.log("🔄 Will retry database connection in 10 seconds...");
+    setTimeout(connectDB, 10000);
   }
 };
 
