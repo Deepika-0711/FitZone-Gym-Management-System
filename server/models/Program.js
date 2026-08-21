@@ -7,32 +7,31 @@ const programSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-
     description: {
       type: String,
       required: true,
     },
-
     duration: {
       type: String,
       required: true,
     },
-
     difficulty: {
       type: String,
       enum: ["Beginner", "Intermediate", "Advanced"],
-      required: true,
+      default: "Beginner",
     },
-
     trainer: {
       type: String,
       required: true,
     },
-
+    price: {
+      type: Number,
+      default: 0,
+    },
     image: {
       type: String,
-      default: "",
-    }
+      default: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800",
+    },
   },
   {
     timestamps: true,

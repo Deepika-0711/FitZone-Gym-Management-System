@@ -7,23 +7,20 @@ const contactSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-
     email: {
       type: String,
       required: true,
       lowercase: true,
+      trim: true,
     },
-
     phone: {
       type: String,
-      required: true,
+      default: "",
     },
-
     subject: {
       type: String,
-      required: true,
+      default: "General Inquiry",
     },
-
     message: {
       type: String,
       required: true,

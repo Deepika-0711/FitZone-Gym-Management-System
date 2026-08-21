@@ -5,38 +5,33 @@ const membershipSchema = new mongoose.Schema(
     fullName: {
       type: String,
       required: true,
+      trim: true,
     },
-
     email: {
       type: String,
       required: true,
+      lowercase: true,
+      trim: true,
     },
-
     phone: {
       type: String,
       required: true,
     },
-
     plan: {
       type: String,
-      enum: ["Basic", "Standard", "Premium"],
-      required: true,
+      default: "Basic",
     },
-
     duration: {
       type: String,
-      enum: ["1 Month", "3 Months", "6 Months", "12 Months"],
-      required: true,
+      default: "1 Month",
     },
-
     amount: {
       type: Number,
       required: true,
     },
-
     paymentStatus: {
       type: String,
-      enum: ["Pending", "Paid"],
+      enum: ["Pending", "Paid", "Cancelled"],
       default: "Pending",
     },
   },

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 import API from "../services/api";
 import "./Booking.css";
 
@@ -12,6 +13,7 @@ function Booking() {
     fitnessGoal: "",
     message: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -22,11 +24,12 @@ function Booking() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
     try {
       const res = await API.post("/bookings", formData);
 
-      alert(res.data.message);
+      toast.success(res.data.message || "Free Trial Booked Successfully!");
 
       setFormData({
         fullName: "",
@@ -37,22 +40,18 @@ function Booking() {
         fitnessGoal: "",
         message: "",
       });
-
     } catch (err) {
-      alert(err.response?.data?.message || "Booking Failed");
+      toast.error(err.response?.data?.message || "Booking Failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <section className="booking-page">
-
       <div className="booking-container">
-
         <div className="booking-left">
-
-          <span className="booking-tag">
-            FREE TRIAL
-          </span>
+          <span className="booking-tag">FREE TRIAL</span>
 
           <h1>Book Your First Workout Today</h1>
 
@@ -62,23 +61,21 @@ function Booking() {
           </p>
 
           <div className="booking-features">
-            <p>✅ Certified Trainers</p>
-            <p>✅ Personalized Workout Plan</p>
-            <p>✅ Flexible Timings</p>
-            <p>✅ Diet Consultation</p>
-            <p>⭐ 500+ Happy Members</p>
+            <p>✅ Certified Master Trainers</p>
+            <p>✅ Personalized Workout & Diet Consultation</p>
+            <p>✅ Flexible Early Morning & Evening Timings</p>
+            <p>✅ Full Access to Cardio & Strength Zones</p>
+            <p>⭐ 500+ Active & Satisfied Members</p>
           </div>
-
         </div>
 
         <div className="booking-right">
-          
           <h2>Book Your Free Trial</h2>
-            <p className="form-text">
-               Start your fitness journey by scheduling your first session.
-             </p>
-          <form onSubmit={handleSubmit}>
+          <p className="form-text">
+            Start your fitness journey by scheduling your first complimentary session.
+          </p>
 
+          <form onSubmit={handleSubmit}>
             <input
               type="text"
               name="fullName"
@@ -106,21 +103,33 @@ function Booking() {
               required
             />
 
-            <input
-              type="date"
-              name="preferredDate"
-              value={formData.preferredDate}
-              onChange={handleChange}
-              required
-            />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              <div>
+                <label style={{ fontSize: "0.75rem", color: "#94a3b8", display: "block", marginBottom: "4px" }}>
+                  Preferred Date
+                </label>
+                <input
+                  type="date"
+                  name="preferredDate"
+                  value={formData.preferredDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-            <input
-              type="time"
-              name="preferredTime"
-              value={formData.preferredTime}
-              onChange={handleChange}
-              required
-            />
+              <div>
+                <label style={{ fontSize: "0.75rem", color: "#94a3b8", display: "block", marginBottom: "4px" }}>
+                  Preferred Time
+                </label>
+                <input
+                  type="time"
+                  name="preferredTime"
+                  value={formData.preferredTime}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
 
             <select
               name="fitnessGoal"
@@ -138,23 +147,19 @@ function Booking() {
             </select>
 
             <textarea
-              rows="4"
+              rows="3"
               name="message"
-              placeholder="Additional Message"
+              placeholder="Any specific goals or injury history?"
               value={formData.message}
               onChange={handleChange}
             />
 
-            <button type="submit">
-              Book Free Trial
+            <button type="submit" disabled={loading}>
+              {loading ? "Booking Session..." : "Confirm Free Trial"}
             </button>
-
           </form>
-
         </div>
-
       </div>
-
     </section>
   );
 }

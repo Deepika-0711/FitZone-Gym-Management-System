@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const memberSchema = new mongoose.Schema(
   {
@@ -6,29 +6,24 @@ const memberSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-
     email: {
       type: String,
       required: true,
       unique: true,
     },
-
     phone: {
       type: String,
       required: true,
     },
-
     membership: {
       type: String,
-      enum: ["Basic", "Premium", "Gold"],
+      enum: ["Basic", "Standard", "Premium", "Gold", "Elite"],
       default: "Basic",
     },
-
     joiningDate: {
       type: Date,
       default: Date.now,
     },
-
     status: {
       type: String,
       default: "Active",
@@ -37,4 +32,4 @@ const memberSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Member", memberSchema);
+export default mongoose.model("Member", memberSchema);

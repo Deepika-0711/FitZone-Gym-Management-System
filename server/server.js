@@ -1,7 +1,11 @@
 import express from "express";
-import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
+
+// Load Environment Variables
+dotenv.config();
 
 // Database Connection
 import connectDB from "./config/db.js";
@@ -16,8 +20,8 @@ import programRoutes from "./routes/programRoutes.js";
 import galleryRoutes from "./routes/galleryRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 
-// Load Environment Variables
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Connect to MongoDB
 connectDB();
@@ -26,17 +30,44 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = process.env.CLIENT_URL
+  ? [process.env.CLIENT_URL, "http://localhost:5173", "http://localhost:3000"]
+  : "*";
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Home Route
+// Serve Static Uploads Folder
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// Home & Health Route
 app.get("/", (req, res) => {
-  res.send("🏋️ Welcome to FitZone Gym Backend API");
+  res.json({
+    success: true,
+    message: "🏋️ Welcome to FitZone Gym Backend API",
+    status: "Healthy",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "OK",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // API Routes
-
 app.use("/api/users", userRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/contact", contactRoutes);
@@ -46,11 +77,20 @@ app.use("/api/programs", programRoutes);
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
-// 404 Route
+// 404 Handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: "Route Not Found",
+    message: `Route ${req.originalUrl} Not Found`,
+  });
+});
+
+// Global Error Handler Middleware
+app.use((err, req, res, next) => {
+  console.error("🔥 Server Error:", err.stack || err.message);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
   });
 });
 

@@ -11,6 +11,7 @@ function ProgramModal({
     title: "",
     description: "",
     duration: "",
+    difficulty: "Beginner",
     trainer: "",
     price: "",
     image: "",
@@ -18,12 +19,21 @@ function ProgramModal({
 
   useEffect(() => {
     if (editingProgram) {
-      setFormData(editingProgram);
+      setFormData({
+        title: editingProgram.title || "",
+        description: editingProgram.description || "",
+        duration: editingProgram.duration || "",
+        difficulty: editingProgram.difficulty || "Beginner",
+        trainer: editingProgram.trainer || "",
+        price: editingProgram.price !== undefined ? editingProgram.price : "",
+        image: editingProgram.image || "",
+      });
     } else {
       setFormData({
         title: "",
         description: "",
         duration: "",
+        difficulty: "Beginner",
         trainer: "",
         price: "",
         image: "",
@@ -40,7 +50,10 @@ function ProgramModal({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(formData);
+    onSave({
+      ...formData,
+      price: Number(formData.price) || 0,
+    });
     onClose();
   };
 
@@ -49,13 +62,9 @@ function ProgramModal({
   return (
     <div className="modal-overlay">
       <div className="program-modal">
-
-        <h2>
-          {editingProgram ? "Edit Program" : "Add Program"}
-        </h2>
+        <h2>{editingProgram ? "Edit Program" : "Add Program"}</h2>
 
         <form onSubmit={handleSubmit}>
-
           <input
             name="title"
             placeholder="Program Title"
@@ -66,41 +75,62 @@ function ProgramModal({
 
           <textarea
             name="description"
-            placeholder="Description"
+            placeholder="Program Description"
             value={formData.description}
             onChange={handleChange}
-            rows="4"
+            rows="3"
             required
           />
 
-          <input
-            name="duration"
-            placeholder="Duration"
-            value={formData.duration}
-            onChange={handleChange}
-            required
-          />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+            <input
+              name="duration"
+              placeholder="Duration (e.g. 8 Weeks)"
+              value={formData.duration}
+              onChange={handleChange}
+              required
+            />
 
-          <input
-            name="trainer"
-            placeholder="Trainer Name"
-            value={formData.trainer}
-            onChange={handleChange}
-            required
-          />
+            <select
+              name="difficulty"
+              value={formData.difficulty}
+              onChange={handleChange}
+              style={{
+                padding: "10px",
+                borderRadius: "6px",
+                border: "1px solid #334155",
+                background: "#0f172a",
+                color: "#fff",
+              }}
+            >
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
 
-          <input
-            type="number"
-            name="price"
-            placeholder="Price"
-            value={formData.price}
-            onChange={handleChange}
-            required
-          />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+            <input
+              name="trainer"
+              placeholder="Trainer Name"
+              value={formData.trainer}
+              onChange={handleChange}
+              required
+            />
+
+            <input
+              type="number"
+              name="price"
+              placeholder="Price (₹)"
+              value={formData.price}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
           <input
             name="image"
-            placeholder="Image URL"
+            placeholder="Image URL (optional)"
             value={formData.image}
             onChange={handleChange}
           />
@@ -118,12 +148,10 @@ function ProgramModal({
               type="submit"
               className="save-btn"
             >
-              {editingProgram ? "Update" : "Save"}
+              {editingProgram ? "Update Program" : "Save Program"}
             </button>
           </div>
-
         </form>
-
       </div>
     </div>
   );
